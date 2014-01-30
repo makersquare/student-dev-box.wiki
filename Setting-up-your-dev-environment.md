@@ -1,5 +1,3 @@
-# Setting up your dev environment
-
 ## OSX
 
 #### OSX 10.9 Mavericks: Installing Developer Tools
