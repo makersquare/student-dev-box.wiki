@@ -94,3 +94,7 @@ git config --global user.email name@example.com
 You'll need to install [VirtualBox](http://download.virtualbox.org/virtualbox/4.3.6/virtualbox-4.3_4.3.6-91406~Ubuntu~raring_amd64.deb) and [Vagrant](https://dl.bintray.com/mitchellh/vagrant/vagrant_1.4.3_x86_64.deb) as well.
 
 You'll also need [Sublime Text](http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2%20x64.tar.bz2) and [Google Chrome](https://www.google.com/intl/en/chrome/browser/?platform=linux).
+
+## Windows
+
+Because certain tools are near-impossible to install on Windows machines, we will **NOT** be supporting computers with Windows in class. You're best option is to either buy a Mac, or, if you're more adventurous and consider yourself decently self-sufficient, dual-booting Linux (Ubuntu if you don't yet have a preference). If you want to dual-boot, you can [find some instructions here](https://help.ubuntu.com/community/WindowsDualBoot) but just beware that you will be on your own if things go awry since most of our instructors are not intimately familiar with dual-boot setups.
