@@ -63,6 +63,8 @@ git config --global user.name "Firstname Lastname"
 git config --global user.email name@example.com
 ```
 
+Lastly, you'll want to open up iTerm2 (in your applications folder) and go to the "iTerm" menu item at the top of the screen, click it, and open the "Preferences" window. Inside "Preferences", select "Profiles" at the top of the window, and then click the "Text" subheading. Where it says Regular Font, change it to "Menlo for Powerline", size 14 (or whatever size you're comfortable with).
+
 ## Ubuntu x64
 
 If you're using Ubuntu 13.04 or 13.10 run this command:
