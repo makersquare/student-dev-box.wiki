@@ -11,6 +11,12 @@ If running `xcode-select --install` fails for any reason, you can try going to [
 
 If both of these methods of installing the Developer Tools fail to work, bring your computer to class the first day and one of the instructors can help you. 
 
+After you have the Command Line Tools installed, open a terminal and type the following:
+
+`gcc`
+
+It should prompt you to agree to the license agreement, type 'agree' and hit enter to continue.
+
 Once you're done with this step, skip down to "Installing VirtualBox and Vagrant".
 
 #### OSX 10.8 and earlier: Installing Developer Tools
@@ -18,6 +24,12 @@ Once you're done with this step, skip down to "Installing VirtualBox and Vagrant
 **DISCLAIMER: This was only tested with Mountain Lion, unfortunately I did not have access to a machine running Lion or Snow Leopard. In theory these instructions should work for all three versions but don't fret if you can't get it working on your own, we can help you first day of class with any encountered issues. Feel free to email [mike@themakersquare.com](mailto:mike@themakersquare.com) about any problems encountered.**
 
 First, you'll need the developer tools. You can download this at home by going to [this site](https://developer.apple.com/downloads/index.action) and, after logging in with your Apple ID and filling out the subsequent forms, you will be presented with a list of downloads for developers. In the search bar on the left hand side of the screen, type in "command line", hit enter, and then select the latest Command Line Tools for OSX Mountain Lion (at the time of this writing, the latest version is October 22, 2013) (replace Mountain Lion with Lion or Snow Leopard if you're using either of those two versions).
+
+After you have the Command Line Tools installed, open a terminal and type the following:
+
+`gcc`
+
+It should prompt you to agree to the license agreement, type 'agree' and hit enter to continue.
 
 If this method of installing the Developer Tools fail to work, bring your computer to class the first day and one of the instructors will be able to help you. 
 
