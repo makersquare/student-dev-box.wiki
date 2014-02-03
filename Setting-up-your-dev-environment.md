@@ -66,6 +66,8 @@ curl -L https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh | 
 * [Google Chrome](https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg)
 * [SizeUp](http://www.irradiatedsoftware.com/downloads/SizeUp.zip)
 
+Once you open these files, you'll either be presented with a screen where you can drag the file into your Applications folder (like with Sublime Text or Chrome), but with the other two, you'll need to drag the file that is extracted and manually drag it to the Applications folder in the Finder. Feel free to get assistance from a classmate or an instructor if this doesn't make sense to you.
+
 #### Downloading your configuration files (dotfiles)
 
 ```bash
