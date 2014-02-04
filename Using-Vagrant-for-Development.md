@@ -16,4 +16,27 @@ Vagrant can be used to download, setup and manage virtual machines for the purpo
 
 After running through the [setup instructions here](https://github.com/makersquare/student-dev-box/wiki/Setting-up-your-dev-environment), you should be ready to use Vagrant for the first time. 
 
-TODO: Finish steps on how to use Vagrant here
+There are only a handful of commands you'll need to know to use Vagrant.
+
+First, `vagrant up`.
+
+Go ahead and run the following terminal commands:
+
+```
+cd ~/code/mks
+vagrant up
+```
+
+This will take a few minutes to download the Vagrant box and unpack it locally.
+
+After that, the command you'll need to use to connect to the Vagrant box living in your hard drive is `vagrant ssh`, so let's go ahead and use that now:
+
+```
+vagrant ssh
+```
+
+You should notice the terminal change slightly. This means you are now connected to the Vagrant box running on your virtual machine (you'll also notice it says its using Ubuntu 12.04 instead of whatever OS you are normally using). You can check that everything works correctly by running `ruby -v` and `rails -v` which should return 2.1.0 and 4.0.2 respectively.
+
+The key feature of Vagrant is that your local copy of `~/code/mks` is also available on your Vagrant box at `/vagrant`. You can check it out by running `cd /vagrant` and using `ls` to see the files are the same. This makes it easy to edit files locally and share the contents with your Vagrant box, where you most likely will be running your applications.
+
+When you're done checking out the Vagrant machine, you can use `exit` to go back to your normal terminal. When you find it time to poweroff the Vagrant machine, you can do this with `vagrant halt`. If you 
