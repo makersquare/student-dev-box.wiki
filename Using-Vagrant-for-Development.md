@@ -1,6 +1,6 @@
 [Vagrant](http://vagrantup.com) is a tool for managing virtual machines in the terminal.
 
-## How do we develop with Vagrant?  
+## Developing with Vagrant 
 
 ### Setup
 After running through the [setup instructions here](https://github.com/makersquare/student-dev-box/wiki/Setting-up-your-dev-environment), you should be ready to use Vagrant for the first time. 
