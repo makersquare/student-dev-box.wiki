@@ -39,4 +39,20 @@ You should notice the terminal change slightly. This means you are now connected
 
 The key feature of Vagrant is that your local copy of `~/code/mks` is also available on your Vagrant box at `/vagrant`. You can check it out by running `cd /vagrant` and using `ls` to see the files are the same. This makes it easy to edit files locally and share the contents with your Vagrant box, where you most likely will be running your applications.
 
-When you're done checking out the Vagrant machine, you can use `exit` to go back to your normal terminal. When you find it time to poweroff the Vagrant machine, you can do this with `vagrant halt`. If you 
+When you're done checking out the Vagrant machine, you can use `exit` to go back to your normal terminal. When you find it time to poweroff the Vagrant machine, you can do this with `vagrant halt`. 
+
+### Testing web-based applications in Vagrant
+
+Your vagrant machine is tied to the ip address `10.10.10.10`. What this means is that, if you are to start a server in your vagrant machine that you would normally access using `localhost`, you'll instead access it with `10.10.10.10`. For example, if we were running a Rails server:
+
+```
+$ rails s
+=> Booting WEBrick
+=> Rails 4.0.2 application starting in development on http://0.0.0.0:3000
+=> Run `rails server -h` for more startup options
+=> Ctrl-C to shutdown server
+[2014-02-05 17:40:17] INFO  WEBrick 1.3.1
+[2014-02-05 17:40:17] INFO  ruby 2.1.0 (2013-12-25) [i686-linux]
+[2014-02-05 17:40:17] INFO  WEBrick::HTTPServer#start: pid=3095 port=3000
+```
+Normally, we'd then go to our browser and navigate to `http://localhost:3000` to access our server. Since we're using a browser on our *local* machine but running our server in our *vagrant* machine, we need to instead navigate to `http://10.10.10.10:3000` to access our app, since our vagrant machine has the address `10.10.10.10`. If you were running a Sinatra app instead, and would normally use `http://localhost:4567` to access it, you'd instead use `http://10.10.10.10:4567` and so on. Basically, just replace `localhost` with `10.10.10.10` but keep your port (everything after the `:`) the same.
