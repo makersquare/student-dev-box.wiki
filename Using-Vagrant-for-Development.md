@@ -78,6 +78,12 @@ Virtual machines makes setting up your development environment much less painful
 
 Vagrant can be used to download, setup and manage virtual machines for the purpose of development. Instead of installing tools like Ruby, Node.js, etc., on your local machine, making changes that could potentially be hard to undo and hard to switch, we can instead create what Vagrant calls *boxes*. These boxes contain a disk image (in our case, an Ubuntu Linux system) that can come pre-installed with all the tools you'll need for day-to-day development. When you want to edit your files, you can (and should) still do this locally using tools like [Sublime Text](http://www.sublimetext.com/) and [Git](http://git-scm.com). However, when you want to do things like run `rake` tasks, start `rails server`, or use something like `pry` for experimentation, you'll run these after first connecting to your Vagrant machine in the terminal.
 
+### Why do we use Vagrant the way we do (i.e. connecting to it via ssh, giving it an IP address, etc.)?
+
+When we're using Vagrant, it is important to note that we are emulating connecting to a remote server. Typically when developers work on a *physically* remote server, they use the `ssh` command to connect their terminal program to that server, and are able to execute commands as if they were using it locally.
+
+With Vagrant, what we are doing is similar. Instead of connecting to a physically remote server, we're connecting to a remote machine that just happens to live on our own hard drive. In fact, if you open the VirtualBox application, and monitor what happens as you run commands like `vagrant up` and `vagrant down`, you'll notice that the virtual machine is shown actually powering up and powering off. You can also see the "hardware" that it has available, like memory, hard drives, dvd drives, etc.
+
 ### What does ssh mean?
 
 [click here](http://en.wikipedia.org/wiki/Secure_Shell) to learn more about `ssh`
