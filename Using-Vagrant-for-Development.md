@@ -1,24 +1,11 @@
 [Vagrant](http://vagrantup.com) is a tool for managing virtual machines in the terminal.
 
-## What is a virtual machine?
-
-In the context of development, we use virtual machines to generate and run emulated computer systems within our operating system. For an example, we can use an application like [VirtualBox](https://www.virtualbox.org/) to create virtual systems running the operating system of our choosing within our normal local operating systems (like OSX if you're using a Mac).
-
-## Why does it matter?
-
-Virtual machines makes setting up your development environment much less painful. Because virtual machines are fully contained in a disk image, you don't have to worry about messing up your local operating system by deleting or moving things around by accident (especially helpful for those inexperienced in the terminal). On top of that, instead of having to jump through all the hoops of setting up development environments and configuration files from scratch, we can instead distribute virtual machine images that have all the software required for MakerSquare contained pre-installed and ready to go, so students can get to work faster on day 1.
-
-## What is Vagrant?
-
-Vagrant can be used to download, setup and manage virtual machines for the purpose of development. Instead of installing tools like Ruby, Node.js, etc., on your local machine, making changes that could potentially be hard to undo and hard to switch, we can instead create what Vagrant calls *boxes*. These boxes contain a disk image (in our case, an Ubuntu Linux system) that can come pre-installed with all the tools you'll need for day-to-day development. When you want to edit your files, you can (and should) still do this locally using tools like [Sublime Text](http://www.sublimetext.com/) and [Git](http://git-scm.com). However, when you want to do things like run `rake` tasks, start `rails server`, or use something like `pry` for experimentation, you'll run these after first connecting to your Vagrant machine in the terminal.
-
 ## How do we develop with Vagrant?  
 
+### Setup
 After running through the [setup instructions here](https://github.com/makersquare/student-dev-box/wiki/Setting-up-your-dev-environment), you should be ready to use Vagrant for the first time. 
 
-There are only a handful of commands you'll need to know to use Vagrant.
-
-First, `vagrant up`.
+First, we'll run `vagrant up` to download, unpack and start our virtual machine.
 
 Go ahead and run the following terminal commands:
 
@@ -27,19 +14,36 @@ cd ~/code/mks
 vagrant up
 ```
 
-This will take a few minutes to download the Vagrant box and unpack it locally.
+The first time you run this, it will take a few minutes to download the Vagrant box, unpack it locally and boot the vagrant machine. After the box has been setup the first time you run it, `vagrant up` will still be the command used to boot your vagrant machine. You can check the status of your vagrant machine at any time by using the command `vagrant status` to see what state the machine is in now: `turned off` or `running`.
 
-After that, the command you'll need to use to connect to the Vagrant box living in your hard drive is `vagrant ssh`, so let's go ahead and use that now:
+---
 
+### Connecting to our Vagrant machine
+
+Once you've set up your vagrant machine or started it using the `vagrant up` command, we need to actually connect to our Vagrant box via the terminal, the command we use to do this is `vagrant ssh`, we'll still need to run this from the same directory as our `Vagrantfile`, `~/code/mks`:
+ 
 ```
 vagrant ssh
 ```
 
-You should notice the terminal change slightly. This means you are now connected to the Vagrant box running on your virtual machine (you'll also notice it says its using Ubuntu 12.04 instead of whatever OS you are normally using). You can check that everything works correctly by running `ruby -v` and `rails -v` which should return 2.1.0 and 4.0.2 respectively.
+You should notice the terminal change its appearance. This means you are now connected to the Vagrant box running on your virtual machine (you'll also notice it says its using Ubuntu 12.04 instead of whatever OS you are normally using). You can check that everything worked correctly by running `ruby -v` and `rails -v` which should return 2.1.0 and 4.0.2 respectively.
 
-The key feature of Vagrant is that your local copy of `~/code/mks` is also available on your Vagrant box at `/vagrant`. You can check it out by running `cd /vagrant` and using `ls` to see the files are the same. This makes it easy to edit files locally and share the contents with your Vagrant box, where you most likely will be running your applications.
+---
 
-When you're done checking out the Vagrant machine, you can use `exit` to go back to your normal terminal. When you find it time to poweroff the Vagrant machine, you can do this with `vagrant halt`. 
+### Shared directory
+
+A key feature of Vagrant is that your local copy of `~/code/mks` is also available on your Vagrant box at `/vagrant`. You can check it out by running `cd /vagrant` and using `ls` to see the files are the same in our `/vagrant` directory and our `~/code/mks` directory outside of Vagrant. If you create a new folder or file on your local machine in `~/code/mks` or its subdirectories, they will instantly be available in your vagrant machine under `/vagrant`. So, for example, if I create a new Rails application on my local machine at `~/code/mks/backend/new_rails_app`, I can then find the same folder in my Vagrant machine at `/vagrant/backend/new_rails_app`.
+
+Because we have a shared folder it is easy to edit files locally and share the contents with your Vagrant box where you will actually be running your applications. 
+
+**Note:** If you find it hard to remember `/vagrant` as the location of your shared directory, you can create a shortcut by doing the following **inside your vagrant machine**:
+
+```
+cd ~
+ln -s /vagrant shared
+```
+
+After running this command, you'll be able to access your shared folder in your vagrant box by navigating to `~/shared` instead of `/vagrant`
 
 ### Testing web-based applications in Vagrant
 
@@ -56,3 +60,24 @@ $ rails s
 [2014-02-05 17:40:17] INFO  WEBrick::HTTPServer#start: pid=3095 port=3000
 ```
 Normally, we'd then go to our browser and navigate to `http://localhost:3000` to access our server. Since we're using a browser on our *local* machine but running our server in our *vagrant* machine, we need to instead navigate to `http://10.10.10.10:3000` to access our app, since our vagrant machine has the address `10.10.10.10`. If you were running a Sinatra app instead, and would normally use `http://localhost:4567` to access it, you'd instead use `http://10.10.10.10:4567` and so on. Basically, just replace `localhost` with `10.10.10.10` but keep your port (the number after the `:`) the same.
+
+### Shutting it all down
+
+When you're done with your virtual machine (perhaps when you're going home for the day), you can utilize the `vagrant halt` command on your local machine to power down the virtual machine. If we run `vagrant status` after this command, it should tell us our box is "turned off" now. Whenever we want to start the vagrant box again, we can run `vagrant up` to do so.
+
+## Frequently Asked Questions
+### What is a virtual machine?
+
+In the context of development, we use virtual machines to generate and run emulated computer systems within our operating system. For an example, we can use an application like [VirtualBox](https://www.virtualbox.org/) to create virtual systems running the operating system of our choosing within our normal local operating systems (like OSX if you're using a Mac).
+
+### Why does it matter?
+
+Virtual machines makes setting up your development environment much less painful. Because virtual machines are fully contained in a disk image, you don't have to worry about messing up your local operating system by deleting or moving things around by accident (especially helpful for those inexperienced in the terminal). On top of that, instead of having to jump through all the hoops of setting up development environments and configuration files from scratch, we can instead distribute virtual machine images that have all the software required for MakerSquare contained pre-installed and ready to go, so students can get to work faster on day 1.
+
+### What is Vagrant?
+
+Vagrant can be used to download, setup and manage virtual machines for the purpose of development. Instead of installing tools like Ruby, Node.js, etc., on your local machine, making changes that could potentially be hard to undo and hard to switch, we can instead create what Vagrant calls *boxes*. These boxes contain a disk image (in our case, an Ubuntu Linux system) that can come pre-installed with all the tools you'll need for day-to-day development. When you want to edit your files, you can (and should) still do this locally using tools like [Sublime Text](http://www.sublimetext.com/) and [Git](http://git-scm.com). However, when you want to do things like run `rake` tasks, start `rails server`, or use something like `pry` for experimentation, you'll run these after first connecting to your Vagrant machine in the terminal.
+
+### What does ssh mean?
+
+[click here](http://en.wikipedia.org/wiki/Secure_Shell) to learn more about `ssh`
