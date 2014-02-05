@@ -43,7 +43,7 @@ cd ~
 ln -s /vagrant shared
 ```
 
-After running this command, you'll be able to access your shared folder in your vagrant box by navigating to `~/shared` instead of `/vagrant`
+After running this command, you'll be able to access your shared folder in your vagrant box by navigating to `~/shared` instead of `/vagrant`. In our example above, we'd now be able to navigate to `~/shared/backend/new_rails_app` as well as `/vagrant/backend/new_rails_app`.
 
 ### Testing web-based applications in Vagrant
 
