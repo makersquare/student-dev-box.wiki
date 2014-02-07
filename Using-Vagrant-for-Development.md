@@ -36,7 +36,7 @@ A key feature of Vagrant is that your local copy of `~/code/mks` is also availab
 
 Because we have a shared folder it is easy to edit files locally and share the contents with your Vagrant box where you will actually be running your applications. 
 
-**Note:** If you find it hard to remember `/vagrant` as the location of your shared directory, you can create a shortcut by doing the following **inside your vagrant machine**:
+**Note:** If you find it hard to remember `/vagrant` as the location of your shared directory, you can create a shortcut by doing the following **when connected to your vagrant machine using `vagrant ssh`**:
 
 ```
 cd ~
