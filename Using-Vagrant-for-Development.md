@@ -13,6 +13,7 @@ Go ahead and run the following terminal commands:
 cd ~/code/mks
 vagrant up
 ```
+![vagrant up](https://raw.github.com/makersquare/student-dev-box/master/screenshots/vagrant-up.png)
 
 The first time you run this, it will take a few minutes to download the Vagrant box, unpack it locally and boot the vagrant machine. After the box has been setup the first time you run it, `vagrant up` will still be the command used to boot your vagrant machine. You can check the status of your vagrant machine at any time by using the command `vagrant status` to see what state the machine is in now: `turned off` or `running`.
 
@@ -25,6 +26,7 @@ Once you've set up your vagrant machine or started it using the `vagrant up` com
 ```
 vagrant ssh
 ```
+![vagrant ssh](https://raw.github.com/makersquare/student-dev-box/master/screenshots/vagrant-ssh.png)
 
 You should notice the terminal change its appearance. This means you are now connected to the Vagrant box running on your virtual machine (you'll also notice it says its using Ubuntu 12.04 instead of whatever OS you are normally using). You can check that everything worked correctly by running `ruby -v` and `rails -v` which should return 2.1.0 and 4.0.2 respectively.
 
@@ -34,14 +36,23 @@ You should notice the terminal change its appearance. This means you are now con
 
 A key feature of Vagrant is that your local copy of `~/code/mks` is also available on your Vagrant box at `/vagrant`. You can check it out by running `cd /vagrant` and using `ls` to see the files are the same in our `/vagrant` directory and our `~/code/mks` directory outside of Vagrant. If you create a new folder or file on your local machine in `~/code/mks` or its subdirectories, they will instantly be available in your vagrant machine under `/vagrant`. So, for example, if I create a new Rails application on my local machine at `~/code/mks/backend/new_rails_app`, I can then find the same folder in my Vagrant machine at `/vagrant/backend/new_rails_app`.
 
+Our local machine's shared folder (`~/code/mks`):
+![local shared folder](https://raw.github.com/makersquare/student-dev-box/master/screenshots/local-shared-folder.png)
+
+Our vagrant machine's shared folder (`/vagrant`):
+![vagrant shared folder](https://raw.github.com/makersquare/student-dev-box/master/screenshots/vagrant-shared-folder.png)
+
 Because we have a shared folder it is easy to edit files locally and share the contents with your Vagrant box where you will actually be running your applications. 
 
+#### Optional step: make an easily-accessible shared folder on your vagrant machine
 **Note:** If you find it hard to remember `/vagrant` as the location of your shared directory, you can create a shortcut by doing the following **when connected to your vagrant machine using `vagrant ssh`**:
 
 ```
 cd ~
 ln -s /vagrant shared
 ```
+
+![symlinking a shared folder](https://raw.github.com/makersquare/student-dev-box/master/screenshots/symlink-vagrant.png)
 
 After running this command, you'll be able to access your shared folder in your vagrant box by navigating to `~/shared` instead of `/vagrant`. In our example above, we'd now be able to navigate to `~/shared/backend/new_rails_app` as well as `/vagrant/backend/new_rails_app`.
 
