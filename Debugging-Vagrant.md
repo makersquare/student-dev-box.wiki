@@ -27,6 +27,6 @@ vagrant: /vagrant (or, optionally, ~/shared)
 
 ### My error seems way crazier than the ones so far!
 
-The first thing I'd try is to first restart your Vagrant machine using `vagrant halt` and then `vagrant up` again. If that doesn't work, I'd [follow the instructions above](https://github.com/makersquare/student-dev-box/wiki/#wiki-the-vagrant-command-has-stopped-responding) to manually power down your system. If you do those steps, and that still doesn't work, try the following:
+The first thing I'd try is to first restart your Vagrant machine using `vagrant halt` and then `vagrant up` again. If that doesn't work, I'd [follow the instructions above](https://github.com/makersquare/student-dev-box/wiki/Debugging-Vagrant#wiki-the-vagrant-command-has-stopped-responding) to manually power down your system. If you do those steps, and that still doesn't work, try the following:
 
 One of the nice parts about Vagrant is, if things get really, really messed up, it is *trivial* to destroy your current Vagrant box and rebuild again. If things seem to be going really bad (and googling doesn't seem to be helping), you can try running `vagrant destroy` from `~/code/mks`, and, once that completes, running `vagrant up` again from the directory. It should rebuild your system from the mks.box we downloaded the first day, if it doesn't, email `mike@themakersquare.com` and he should be able to give you personal assistance.
