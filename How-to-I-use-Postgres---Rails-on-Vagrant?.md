@@ -39,3 +39,9 @@ production:
   database: myappname-production
   host: localhost
 ```
+
+## How to set keys on Postgres on Heroku
+
+```ruby
+heroku config:set SAMPLE_API_KEY=xxxxxxxxxxxxxxxxx
+```
