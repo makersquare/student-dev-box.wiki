@@ -65,7 +65,7 @@ heroku run rake db:migrate db:seed
 
 ## db:drop is not something heroku understands!
 
-Right. That is true.  And there is a reason: it should be harder than a common command to drop your production database.  Often this is the value and the life-blood of your web-application.  So they switched it up from the usual: `bundle exec rake db:drop db:create ...` commands. Instead you need to run:
+Right. That is true.  And there is a reason: **it should be harder than a common command to drop your production database**.  Often this is the value and the life-blood of your web-application.  So they switched it up from the usual: `bundle exec rake db:drop db:create ...` commands. Instead you need to run:
 
 ```console
 heroku pg:reset DATABASE
