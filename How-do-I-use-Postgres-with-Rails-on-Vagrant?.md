@@ -57,7 +57,7 @@ heroku run rake db:migrate
 heroku run rake db:seed
 ```
 
-OR
+OR, if chaining your commands:
 
 ```console
 heroku run rake db:migrate db:seed
