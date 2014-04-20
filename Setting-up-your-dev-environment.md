@@ -1,31 +1,36 @@
 ## OSX
 
-#### OSX 10.9 Mavericks: Installing Developer Tools
-You will need the XCode developer tools. To check if you already have them, open up your Terminal app  (it can be found in Applications/Utilities in the Finder menu at the top of the screen) and type `gcc` followed by hitting the `return` key on your keyboard. If you already have the developer tools installed, you will see `clang: error: no input files` and should skip ahead to the next section of this guide. If you don't already have the developer tools installed, you'll instead see `gcc: command not found` and should follow the instructions in this section.
+Note: These instructions assume you are running OSX Lion (10.7.x) or higher, please consult with an instructor if you have OSX Snow Leopard (10.6.x) or earlier. If you don't know what version of OSX you have installed, click the Apple icon in the top-left corner of the screen and then click "About This Mac", you'll see the OSX version listed there.
 
-If you got `command not found` when you typed `gcc` into your terminal prompt, you'll need to run the following command to install the Developer Tools:
+### Step 1: Install Developer Tools
+First, we will need the XCode developer tools which will be necessary to install software using the [homebrew package manager](http://brew.sh), which we will be installing in a moment. To check if you already have the developer tools installed, open up your Terminal app (it can be found in Applications/Utilities in the Finder menu at the top of the screen) and type `gcc` followed by hitting the `return` key on your keyboard.
+
+If you already have the developer tools installed, you will see `clang: error: no input files` and this means you can safely skip ahead to the next section of this guide titled "Installing Homebrew". If you instead see `gcc: command not found`, you don't have the developer tools installed and should continue reading this section.
+
+#### OSX 10.9 Mavericks: Installing Developer Tools
+If you saw `command not found` when you typed `gcc` into your terminal prompt, you'll need to run the following command to install the Developer Tools:
 
 ```console
 xcode-select --install
 ```
 
-If running `xcode-select --install` fails for any reason, you can try going to [this site](https://developer.apple.com/downloads/index.action) and, after logging in with your Apple ID (it is the same as your iTunes or iPhone account if you have already have one of those) and filling in some information, you will be presented with a list of downloads for developers. In the search bar on the left hand side of the screen, type in "command line", hit enter, and then select the latest Command Line Tools for OSX Mavericks (at the time of this writing, the latest version is October 22, 2013).
+This should pop up a dialog box and instructions for how to install the developer tools. Once complete, skip ahead to the section of this tutorial titled "Installing Homebrew".
 
-If both of these methods of installing the Developer Tools fail to work, bring your computer to class the first day and one of the instructors can help you. 
+If you saw an error message that says "Can't install the software because it is not currently available from the Software Update server", ignore this message since it can be misleading and try running `gcc` in the terminal again to see if it now says `clang: error: no input files`. If it does, skip ahead to the section titled "Installing Homebrew".
 
-After you have the Command Line Tools installed, open a terminal and type the following:
+If running `xcode-select --install` fails for any other reasons, you can try going to [this site](https://developer.apple.com/downloads/index.action) and, after logging in with your Apple ID (it is the same as your iTunes or iPhone account if you have already have one), you will be presented with a list of downloads for developers. In the search bar on the left hand side of the screen, type in "command line", hit enter, and then select the latest Command Line Tools for OSX Mavericks.
 
-`gcc`
+Note: If all methods of installing the Developer Tools fail to work, consult an instructor.
+
+After you have the Command Line Tools installed, open a terminal and type in `gcc` once again.
 
 It should now prompt you to agree to the license agreement, type 'agree' and hit enter to continue.
 
-Once you're done with this step, skip down to "Installing VirtualBox and Vagrant".
+Once you're done with this step, skip down to "Installing Homebrew".
 
-#### OSX 10.8 and earlier: Installing Developer Tools
+#### OSX 10.8 and 10.7: Installing Developer Tools
 
-**DISCLAIMER: This was only tested with Mountain Lion, unfortunately I did not have access to a machine running Lion or Snow Leopard. In theory these instructions should work for all three versions but don't fret if you can't get it working on your own, we can help you first day of class with any encountered issues. Feel free to email [mike@makersquare.com](mailto:mike@makersquare.com) about any problems encountered.**
-
-First, you'll need the developer tools. You can download this at home by going to [this site](https://developer.apple.com/downloads/index.action) and, after logging in with your Apple ID and filling out the subsequent forms, you will be presented with a list of downloads for developers. In the search bar on the left hand side of the screen, type in "command line", hit enter, and then select the latest Command Line Tools for OSX Mountain Lion (at the time of this writing, the latest version is October 22, 2013) (replace Mountain Lion with Lion or Snow Leopard if you're using either of those two versions).
+First, you'll need the developer tools. You can download this at home by going to [this site](https://developer.apple.com/downloads/index.action) and, after logging in with your Apple ID and filling out the subsequent forms, you will be presented with a list of downloads for developers. In the search bar on the left hand side of the screen, type in "command line", hit enter, and then select the latest Command Line Tools for OSX Mountain Lion (replace Mountain Lion with Lion if you're using that version).
 
 After you have the Command Line Tools installed, open a terminal and type the following:
 
@@ -33,42 +38,59 @@ After you have the Command Line Tools installed, open a terminal and type the fo
 
 It should prompt you to agree to the license agreement, type 'agree' and hit enter to continue.
 
-If this method of installing the Developer Tools fail to work, bring your computer to class the first day and one of the instructors will be able to help you. 
+If this method of installing the Developer Tools fail to work, consult an instructor.
 
+#### Installing Homebrew
 
-#### Installing VirtualBox and Vagrant
+Next, we'll install Homebrew, a package manager for OSX. This will help us install and maintain command line applications we'll be using throughout the class, like Git.
 
-Download and install VirtualBox from [this location](http://download.virtualbox.org/virtualbox/4.3.6/VirtualBox-4.3.6-91406-OSX.dmg).
+You can check if you already have Homebrew installed by running the `brew` command in your terminal, if it says something like `command not found`, you'll need to install it now.
 
-Download and install Vagrant from [this location](https://dl.bintray.com/mitchellh/vagrant/Vagrant-1.4.3.dmg).
-
-
-#### Installing Homebrew, Zsh and Oh-My-Zsh
-
-Run this command in your terminal to install Homebrew (if you don't already have it installed, you can check by running the `brew` command in your terminal, if it says something like "command not found", you should be good to go):
+Run this command in your terminal to install Homebrew:
 
 ```bash
 ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
 ```
 
-Once that command finishes, run `brew doctor` and ensure that nothing comes up (if it does, either google and try to solve, or bring to class with you).
+Once that command finishes, run `brew doctor` and ensure that nothing comes up (if stuff does, don't panic. Google the problem and try to solve it based on Stack Overflow answers or GitHub discussions, if that doesn't work, consult an instructor).
 
-Follow this up by installing the latest version of Git, Zsh and Oh-My-Zsh:
+Follow this up by installing the latest versions of Git and Zsh, then adding Zsh to the list of shells:
 
 ```bash
+brew update
 brew install git
 brew install zsh
+```
+
+Then close your terminal window and open a new one and run the following command:
+
+```bash
+echo '/usr/local/bin/zsh' | sudo tee -a /etc/shells
+```
+
+Close your current terminal window and open a new one now.
+
+#### Installing Oh-My-Zsh and setting up your terminal
+
+Now, we'll run the following command to install Oh-My-Zsh, a package of themes and plugins for our terminal:
+
+```bash
 curl -L https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh | sh
 ```
 
-#### Installing Sublime Text 2, iTerm2, Google Chrome, SizeUp
+#### Installing Other Software
 
-* [Sublime Text 2](http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2.dmg) (Sublime Text 3 is in beta and has a few improvements but lacks some of the packages available to Sublime Text 2, go for that [here](http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%20Build%203059.dmg), but at your own risk)
-* [iTerm2](http://www.iterm2.com/downloads/beta/iTerm2-1_0_0_20140112.zip)
-* [Google Chrome](https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg)
-* [SizeUp](http://www.irradiatedsoftware.com/downloads/SizeUp.zip)
+Run these commands now, one after another. This may take a little while to go through, some of the files are around 100MB.
 
-Once you open these files, you'll either be presented with a screen where you can drag the file into your Applications folder (like with Sublime Text or Chrome), but with the other two, you'll need to drag the file that is extracted and manually drag it to the Applications folder in the Finder. Feel free to get assistance from a classmate or an instructor if this doesn't make sense to you.
+```bash
+brew tap phinze/cask
+brew install brew-cask
+brew cask install google-chrome
+brew cask install virtualbox
+brew cask install vagrant
+brew cask install iterm2
+brew cask install sublime-text
+```
 
 #### Downloading your configuration files (dotfiles)
 
@@ -79,11 +101,13 @@ git config --global user.name "Firstname Lastname"
 git config --global user.email name@example.com
 ```
 
+#### Installing a Powerline Font
+
 Lastly, you'll want to download [this font here](https://github.com/Lokaltog/powerline-fonts/raw/master/Meslo/Meslo%20LG%20M%20DZ%20Regular%20for%20Powerline.otf), browse to where you downloaded it and double click it, followed by tapping "install font". You'll then want to open up iTerm2 (in your applications folder) and go to the "iTerm" menu item at the top of the screen, click it, and open the "Preferences" window. Inside "Preferences", select "Profiles" at the top of the window, and then click the "Text" subheading. Where it says Regular Font and Non-ASCII Font, change both to "Meslo LG M DZ Regular for Powerline", size 14 (or whatever size you're comfortable with).
 
 ## Ubuntu x64
 
-If you're using Ubuntu 13.04 or 13.10 run this command:
+If you're using Ubuntu 13.04, 13.10, or 14.04 run these commands:
 
 ```console
 sudo apt-get update
@@ -97,7 +121,7 @@ sudo apt-get update
 sudo apt-get install python-software-properties
 ```
 
-All versions of Ubuntu, run the following:
+After that, all versions of Ubuntu, run the following:
 
 ```
 sudo add-apt-repository ppa:git-core/ppa-name
@@ -109,7 +133,7 @@ git config --global user.name "Firstname Lastname"
 git config --global user.email name@example.com
 ```
 
-You'll need to install [VirtualBox](http://download.virtualbox.org/virtualbox/4.3.6/virtualbox-4.3_4.3.6-91406~Ubuntu~raring_amd64.deb) and [Vagrant](https://dl.bintray.com/mitchellh/vagrant/vagrant_1.4.3_x86_64.deb) as well.
+You'll need to install [VirtualBox](https://www.virtualbox.org/wiki/Linux_Downloads) and [Vagrant](http://www.vagrantup.com/downloads.html) as well.
 
 You'll also need [Sublime Text](http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2%20x64.tar.bz2) and [Google Chrome](https://www.google.com/intl/en/chrome/browser/?platform=linux).
 
