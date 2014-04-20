@@ -90,6 +90,7 @@ brew cask install virtualbox
 brew cask install vagrant
 brew cask install iterm2
 brew cask install sublime-text
+brew cask install heroku-toolbelt
 ```
 
 #### Downloading your configuration files (dotfiles)
