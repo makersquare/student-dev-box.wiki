@@ -1,7 +1,9 @@
 ## OSX
 
 #### OSX 10.9 Mavericks: Installing Developer Tools
-You will need the Xcode developer tools. You can install these at home by opening the Terminal (it can be found in Applications/Utilities in the Finder) and typing in the following commands to install the Developer Tools:
+You will need the XCode developer tools. To check if you already have them, open up your Terminal app  (it can be found in Applications/Utilities in the Finder menu at the top of the screen) and type `gcc` followed by hitting the `return` key on your keyboard. If you already have the developer tools installed, you will see `clang: error: no input files` and should skip ahead to the next section of this guide. If you don't already have the developer tools installed, you'll instead see `gcc: command not found` and should follow the instructions in this section.
+
+If you got `command not found` when you typed `gcc` into your terminal prompt, you'll need to run the following command to install the Developer Tools:
 
 ```console
 xcode-select --install
@@ -15,13 +17,13 @@ After you have the Command Line Tools installed, open a terminal and type the fo
 
 `gcc`
 
-It should prompt you to agree to the license agreement, type 'agree' and hit enter to continue.
+It should now prompt you to agree to the license agreement, type 'agree' and hit enter to continue.
 
 Once you're done with this step, skip down to "Installing VirtualBox and Vagrant".
 
 #### OSX 10.8 and earlier: Installing Developer Tools
 
-**DISCLAIMER: This was only tested with Mountain Lion, unfortunately I did not have access to a machine running Lion or Snow Leopard. In theory these instructions should work for all three versions but don't fret if you can't get it working on your own, we can help you first day of class with any encountered issues. Feel free to email [mike@themakersquare.com](mailto:mike@themakersquare.com) about any problems encountered.**
+**DISCLAIMER: This was only tested with Mountain Lion, unfortunately I did not have access to a machine running Lion or Snow Leopard. In theory these instructions should work for all three versions but don't fret if you can't get it working on your own, we can help you first day of class with any encountered issues. Feel free to email [mike@makersquare.com](mailto:mike@makersquare.com) about any problems encountered.**
 
 First, you'll need the developer tools. You can download this at home by going to [this site](https://developer.apple.com/downloads/index.action) and, after logging in with your Apple ID and filling out the subsequent forms, you will be presented with a list of downloads for developers. In the search bar on the left hand side of the screen, type in "command line", hit enter, and then select the latest Command Line Tools for OSX Mountain Lion (at the time of this writing, the latest version is October 22, 2013) (replace Mountain Lion with Lion or Snow Leopard if you're using either of those two versions).
 
