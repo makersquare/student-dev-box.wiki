@@ -107,6 +107,37 @@ brew tap caskroom/versions
 brew cask install sublime-text3
 ```
 
+Close the Terminal Application now and instead open iTerm by opening it from your Applications folder (found in the Finder). You'll want to use iTerm over Terminal from here on out for the class, I'd advise you to add it to your OSX Dock.
+
+#### Setting up your Sublime Text Settings
+
+Open up Sublime Text by running `subl` inside of iTerm. Inside of Sublime Text, go to the menu `Sublime Text>Preferences>Settings - User` and replace the default rules with our versions instead:
+
+```json
+{
+  "ensure_newline_at_eof_on_save": true,
+  "ignored_packages": ["Vintage"],
+  "tab_size": 2,
+  "translate_tabs_to_spaces": true,
+  "trim_trailing_white_space_on_save": true,
+  "highlight_line": true,
+  "save_on_focus_lost": true,
+  "file_exclude_patterns":
+  [
+    ".DS_Store"
+  ],
+  "folder_exclude_patterns":
+  [
+    ".bundle",
+    ".git",
+    ".sass-cache",
+    "vendor/bundle/gems"
+  ]
+}
+```
+
+Save this file and close Sublime Text.
+
 #### Installing a Powerline Font
 
 Lastly, you'll want to download [this font here](https://github.com/Lokaltog/powerline-fonts/raw/master/Meslo/Meslo%20LG%20M%20DZ%20Regular%20for%20Powerline.otf), browse to where you downloaded it and double click it, followed by tapping "install font". You'll then want to open up iTerm2 (in your applications folder) and go to the "iTerm" menu item at the top of the screen, click it, and open the "Preferences" window. Inside "Preferences", select "Profiles" at the top of the window, and then click the "Text" subheading. Where it says Regular Font and Non-ASCII Font, change both to "Meslo LG M DZ Regular for Powerline", size 14 (or whatever size you're comfortable with).
