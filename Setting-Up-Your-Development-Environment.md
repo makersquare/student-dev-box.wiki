@@ -98,6 +98,8 @@ Close your terminal window and open a new one at this time.
 
 Run these commands now, one after another. This may take a little while to go through, some of the files are around 100MB.
 
+Note: If any portion of this fails, you can **always** install these pieces of software by Googling the names of each piece of software and installing manually. You can always consult with an instructor if you need help.
+
 ```bash
 brew tap phinze/cask
 brew install brew-cask
