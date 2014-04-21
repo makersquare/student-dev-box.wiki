@@ -40,7 +40,7 @@ It should prompt you to agree to the license agreement, type 'agree' and hit ent
 
 If this method of installing the Developer Tools fail to work, consult an instructor.
 
-#### Installing Homebrew
+#### Step 2: Installing Homebrew
 
 Next, we'll install Homebrew, a package manager for OSX. This will help us install and maintain command line applications we'll be using throughout the class, like Git.
 
@@ -70,7 +70,7 @@ echo '/usr/local/bin/zsh' | sudo tee -a /etc/shells
 
 Close your current terminal window and open a new one now.
 
-#### Installing Oh-My-Zsh and setting up your terminal
+#### Step 3: Installing Oh-My-Zsh and setting up your terminal
 
 Now, we'll run the following command to install Oh-My-Zsh, a package of themes and plugins for our terminal:
 
@@ -80,7 +80,7 @@ curl -L https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh | 
 
 Close your terminal window and open another, things should look a little different if everything went well. If everything looks the same, grab an instructor.
 
-#### Downloading your configuration files (dotfiles)
+#### Step 4: Downloading your configuration files (dotfiles)
 
 ```bash
 curl -fsSL https://raw.github.com/makersquare/osx-dotfiles/master/dotfiles.sh | sh
@@ -89,7 +89,9 @@ git config --global user.name "Firstname Lastname"
 git config --global user.email name@example.com
 ```
 
-#### Installing Other Software
+Close your terminal window and open a new one at this time.
+
+#### Step 5: Installing Other Software
 
 Run these commands now, one after another. This may take a little while to go through, some of the files are around 100MB.
 
@@ -100,8 +102,9 @@ brew cask install google-chrome
 brew cask install virtualbox
 brew cask install vagrant
 brew cask install iterm2
-brew cask install sublime-text
 brew cask install heroku-toolbelt
+brew tap caskroom/versions
+brew cask install sublime-text3
 ```
 
 #### Installing a Powerline Font
