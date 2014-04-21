@@ -78,6 +78,17 @@ Now, we'll run the following command to install Oh-My-Zsh, a package of themes a
 curl -L https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh | sh
 ```
 
+Close your terminal window and open another, things should look a little different if everything went well. If everything looks the same, grab an instructor.
+
+#### Downloading your configuration files (dotfiles)
+
+```bash
+curl -fsSL https://raw.github.com/makersquare/osx-dotfiles/master/dotfiles.sh | sh
+
+git config --global user.name "Firstname Lastname"
+git config --global user.email name@example.com
+```
+
 #### Installing Other Software
 
 Run these commands now, one after another. This may take a little while to go through, some of the files are around 100MB.
@@ -91,15 +102,6 @@ brew cask install vagrant
 brew cask install iterm2
 brew cask install sublime-text
 brew cask install heroku-toolbelt
-```
-
-#### Downloading your configuration files (dotfiles)
-
-```bash
-curl -fsSL https://raw.github.com/makersquare/osx-dotfiles/master/dotfiles.sh | sh
-
-git config --global user.name "Firstname Lastname"
-git config --global user.email name@example.com
 ```
 
 #### Installing a Powerline Font
