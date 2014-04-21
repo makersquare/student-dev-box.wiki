@@ -1,4 +1,4 @@
-## OSX
+# OSX
 
 Note: These instructions assume you are running OSX Lion (10.7.x) or higher, please consult with an instructor if you have OSX Snow Leopard (10.6.x) or earlier. If you don't know what version of OSX you have installed, click the Apple icon in the top-left corner of the screen and then click "About This Mac", you'll see the OSX version listed there.
 
@@ -43,7 +43,7 @@ It should prompt you to agree to the license agreement, type 'agree' and hit ent
 
 If this method of installing the Developer Tools fail to work, consult an instructor.
 
-#### Step 2: Installing Homebrew
+### Step 2: Installing Homebrew
 
 Next, we'll install Homebrew, a package manager for OSX. This will help us install and maintain command line applications we'll be using throughout the class, like Git.
 
@@ -73,7 +73,7 @@ echo '/usr/local/bin/zsh' | sudo tee -a /etc/shells
 
 Close your current terminal window and open a new one now.
 
-#### Step 3: Installing Oh-My-Zsh and setting up your terminal
+### Step 3: Installing Oh-My-Zsh and setting up your terminal
 
 Now, we'll run the following command to install Oh-My-Zsh, a package of themes and plugins for our terminal:
 
@@ -83,7 +83,7 @@ curl -L https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh | 
 
 Close your terminal window and open another, things should look a little different if everything went well. If everything looks the same, grab an instructor.
 
-#### Step 4: Downloading your configuration files (dotfiles)
+### Step 4: Downloading your configuration files (dotfiles)
 
 ```bash
 curl -fsSL https://raw.github.com/makersquare/osx-dotfiles/master/dotfiles.sh | sh
@@ -94,7 +94,7 @@ git config --global user.email name@example.com
 
 Close your terminal window and open a new one at this time.
 
-#### Step 5: Installing Other Software
+### Step 5: Installing Other Software
 
 Run these commands now, one after another. This may take a little while to go through, some of the files are around 100MB.
 
@@ -112,7 +112,7 @@ brew cask install sublime-text3
 
 Close the Terminal Application now and instead open iTerm by opening it from your Applications folder (found in the Finder). You'll want to use iTerm over Terminal from here on out for the class, I'd advise you to add it to your OSX Dock.
 
-#### Setting up your Sublime Text Settings
+### Step 6: Setting up your Sublime Text Settings
 
 Open up Sublime Text by running `subl` inside of iTerm. Inside of Sublime Text, go to the menu `Sublime Text>Preferences>Settings - User` and replace the default rules with our versions instead:
 
@@ -141,11 +141,13 @@ Open up Sublime Text by running `subl` inside of iTerm. Inside of Sublime Text, 
 
 Save this file and close Sublime Text.
 
-#### Installing a Powerline Font
+### Step 7: Installing a Powerline Font
 
 Lastly, you'll want to download [this font here](https://github.com/Lokaltog/powerline-fonts/raw/master/Meslo/Meslo%20LG%20M%20DZ%20Regular%20for%20Powerline.otf), browse to where you downloaded it and double click it, followed by tapping "install font". You'll then want to open up iTerm2 (in your applications folder) and go to the "iTerm" menu item at the top of the screen, click it, and open the "Preferences" window. Inside "Preferences", select "Profiles" at the top of the window, and then click the "Text" subheading. Where it says Regular Font and Non-ASCII Font, change both to "Meslo LG M DZ Regular for Powerline", size 14 (or whatever size you're comfortable with).
 
-## Ubuntu x64
+---
+
+# Ubuntu x64
 
 If you're using Ubuntu 13.04, 13.10, or 14.04 run these commands:
 
@@ -177,6 +179,8 @@ You'll need to install [VirtualBox](https://www.virtualbox.org/wiki/Linux_Downlo
 
 You'll also need [Sublime Text](http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2%20x64.tar.bz2) and [Google Chrome](https://www.google.com/intl/en/chrome/browser/?platform=linux).
 
-## Windows
+---
+
+# Windows
 
 Because certain tools are near-impossible to install on Windows machines, we will **NOT** be supporting computers with Windows in class. Your best option is to either buy a Mac, or, if you're more adventurous and consider yourself decently self-sufficient, dual-booting Linux (Ubuntu if you don't yet have a preference). If you want to dual-boot, you can [find some instructions here](https://help.ubuntu.com/community/WindowsDualBoot) but just beware that you will be on your own if things go awry since most of our instructors are not intimately familiar with dual-boot setups.
