@@ -2,6 +2,9 @@
 
 Note: These instructions assume you are running OSX Lion (10.7.x) or higher, please consult with an instructor if you have OSX Snow Leopard (10.6.x) or earlier. If you don't know what version of OSX you have installed, click the Apple icon in the top-left corner of the screen and then click "About This Mac", you'll see the OSX version listed there.
 
+### Step 0: Update your software
+Update all your software by opening up the App Store through the Applications folder found in the Finder.
+
 ### Step 1: Install Developer Tools
 First, we will need the XCode developer tools which will be necessary to install software using the [homebrew package manager](http://brew.sh), which we will be installing in a moment. To check if you already have the developer tools installed, open up your Terminal app (it can be found in Applications/Utilities in the Finder menu at the top of the screen) and type `gcc` followed by hitting the `return` key on your keyboard.
 
