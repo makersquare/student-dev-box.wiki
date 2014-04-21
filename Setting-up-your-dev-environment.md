@@ -145,8 +145,6 @@ Save this file and close Sublime Text.
 
 Lastly, you'll want to download [this font here](https://github.com/Lokaltog/powerline-fonts/raw/master/Meslo/Meslo%20LG%20M%20DZ%20Regular%20for%20Powerline.otf), browse to where you downloaded it and double click it, followed by tapping "install font". You'll then want to open up iTerm2 (in your applications folder) and go to the "iTerm" menu item at the top of the screen, click it, and open the "Preferences" window. Inside "Preferences", select "Profiles" at the top of the window, and then click the "Text" subheading. Where it says Regular Font and Non-ASCII Font, change both to "Meslo LG M DZ Regular for Powerline", size 14 (or whatever size you're comfortable with).
 
----
-
 # Ubuntu x64
 
 If you're using Ubuntu 13.04, 13.10, or 14.04 run these commands:
@@ -178,8 +176,6 @@ git config --global user.email name@example.com
 You'll need to install [VirtualBox](https://www.virtualbox.org/wiki/Linux_Downloads) and [Vagrant](http://www.vagrantup.com/downloads.html) as well.
 
 You'll also need [Sublime Text](http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2%20x64.tar.bz2) and [Google Chrome](https://www.google.com/intl/en/chrome/browser/?platform=linux).
-
----
 
 # Windows
 
